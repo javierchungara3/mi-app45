@@ -7,6 +7,7 @@ import 'proyectos_screen.dart';
 import 'github_screen.dart';
 import 'recursos_screen.dart';
 import 'actions_screen.dart';
+import 'fabrica_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -40,6 +41,12 @@ class _HomeScreenState extends State<HomeScreen> {
         'accion': () => _abrir(const ConstructorScreen()),
       },
       {
+        'titulo': 'Fábrica de Apps',
+        'icono': Icons.auto_fix_high,
+        'color': Colors.deepPurple,
+        'accion': () => _abrir(const FabricaScreen()),
+      },
+      {
         'titulo': 'Subir a GitHub',
         'icono': Icons.cloud_upload,
         'color': Colors.green,
@@ -56,12 +63,6 @@ class _HomeScreenState extends State<HomeScreen> {
         'icono': Icons.palette,
         'color': Colors.pinkAccent,
         'accion': () => _abrir(const RecursosScreen()),
-      },
-      {
-        'titulo': 'Mis Proyectos',
-        'icono': Icons.folder_special,
-        'color': Colors.amber.shade700,
-        'accion': () => _abrir(const ProyectosScreen()),
       },
     ];
 
@@ -108,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Flutter Studio Móvil'),
+        title: const Text('Flutter Studio'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
           IconButton(
@@ -130,10 +131,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Icon(Icons.developer_mode, color: Colors.white, size: 48),
                   SizedBox(height: 8),
-                  Text('Flutter Dev Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v2.1.0 - IDE Completo', style: TextStyle(color: Colors.white70)),
+                  Text('Flutter Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
+                  Text('v3.0.0 - Edición Completa', style: TextStyle(color: Colors.white70)),
                 ],
               ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.auto_fix_high),
+              title: const Text('Fábrica de Apps (1-Clic)'),
+              onTap: () {
+                Navigator.pop(context);
+                _abrir(const FabricaScreen());
+              },
             ),
             ListTile(
               leading: const Icon(Icons.code),

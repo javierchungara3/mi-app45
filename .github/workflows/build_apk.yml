@@ -18,7 +18,7 @@ jobs:
         with:
           flutter-version: '3.27.0'
           channel: 'stable'
-      - run: flutter create . --platforms=android
+      - run: flutter create . --platforms=android && sed -i "s/mi_super_app/Flutter Studio/g" android/app/src/main/AndroidManifest.xml
       - run: |
           sed -i 's/8.1.0/8.3.2/g' android/settings.gradle || true
           sed -i 's/8.1.0/8.3.2/g' android/build.gradle || true
