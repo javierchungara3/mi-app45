@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'editor_screen.dart';
+import 'generador_flutter_screen.dart';
 import 'notas_screen.dart';
 import 'calculadora_screen.dart';
-import 'generador_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,16 +14,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _indiceActual = 0;
 
-  void _abrirPantalla(Widget pantalla) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => pantalla),
-    );
+  void _abrir(Widget pantalla) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => pantalla));
   }
 
-  void _mostrarAviso(String texto) {
+  void _pronto(String nombre) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$texto: Listo para conectar'), duration: const Duration(seconds: 1)),
+      SnackBar(content: Text('$nombre: Siguiente módulo por activar'), duration: const Duration(seconds: 1)),
     );
   }
 
@@ -30,46 +28,46 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> herramientas = [
       {
-        'titulo': 'Notas y Tareas',
-        'icono': Icons.edit_note,
+        'titulo': 'Editor + Vista Previa',
+        'icono': Icons.code,
         'color': Colors.blue,
-        'accion': () => _abrirPantalla(const NotasScreen()),
+        'accion': () => _abrir(const EditorScreen()),
       },
       {
-        'titulo': 'Calculadora',
-        'icono': Icons.calculate,
+        'titulo': 'Widgets Flutter',
+        'icono': Icons.widgets,
+        'color': Colors.indigo,
+        'accion': () => _abrir(const GeneradorFlutterScreen()),
+      },
+      {
+        'titulo': 'Constructor Visual',
+        'icono': Icons.design_services,
         'color': Colors.orange,
-        'accion': () => _abrirPantalla(const CalculadoraScreen()),
+        'accion': () => _pronto('Constructor Visual UI'),
       },
       {
-        'titulo': 'Creador Fichas',
-        'icono': Icons.qr_code_2,
-        'color': Colors.teal,
-        'accion': () => _abrirPantalla(const GeneradorScreen()),
+        'titulo': 'Mis Proyectos',
+        'icono': Icons.folder_special,
+        'color': Colors.amber.shade800,
+        'accion': () => _pronto('Gestor de Archivos'),
       },
       {
-        'titulo': 'Estadísticas',
-        'icono': Icons.bar_chart,
+        'titulo': 'Subir a GitHub',
+        'icono': Icons.cloud_upload,
         'color': Colors.green,
-        'accion': () => _mostrarAviso('Módulo Estadísticas'),
+        'accion': () => _pronto('Publicador GitHub API'),
       },
       {
-        'titulo': 'Base de Datos',
-        'icono': Icons.storage,
-        'color': Colors.purple,
-        'accion': () => _mostrarAviso('Módulo Base de Datos'),
-      },
-      {
-        'titulo': 'Ajustes',
-        'icono': Icons.settings,
-        'color': Colors.redAccent,
-        'accion': () => _mostrarAviso('Módulo Ajustes'),
+        'titulo': 'Consola Pruebas',
+        'icono': Icons.terminal,
+        'color': Colors.blueGrey,
+        'accion': () => _pronto('Consola / Terminal'),
       },
     ];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Panel Principal'),
+        title: const Text('Flutter Studio Móvil'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       drawer: Drawer(
@@ -77,40 +75,49 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: EdgeInsets.zero,
           children: [
             DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue.shade700),
+              decoration: BoxDecoration(color: Colors.blue.shade800),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Icon(Icons.apps, color: Colors.white, size: 48),
+                  Icon(Icons.developer_mode, color: Colors.white, size: 48),
                   SizedBox(height: 8),
-                  Text('Mi Proyecto Amplio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v1.1.0 - Con Herramientas', style: TextStyle(color: Colors.white70)),
+                  Text('Flutter Dev Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
+                  Text('v1.2.0 - IDE Móvil', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.edit_note),
-              title: const Text('Notas y Tareas'),
+              leading: const Icon(Icons.code),
+              title: const Text('Editor de Código en Vivo'),
               onTap: () {
                 Navigator.pop(context);
-                _abrirPantalla(const NotasScreen());
+                _abrir(const EditorScreen());
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.widgets),
+              title: const Text('Generador de Código Dart'),
+              onTap: () {
+                Navigator.pop(context);
+                _abrir(const GeneradorFlutterScreen());
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.edit_note),
+              title: const Text('Notas de Proyecto'),
+              onTap: () {
+                Navigator.pop(context);
+                _abrir(const NotasScreen());
               },
             ),
             ListTile(
               leading: const Icon(Icons.calculate),
-              title: const Text('Calculadora Rápida'),
+              title: const Text('Calculadora Auxiliar'),
               onTap: () {
                 Navigator.pop(context);
-                _abrirPantalla(const CalculadoraScreen());
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.qr_code_2),
-              title: const Text('Creador de Fichas'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrirPantalla(const GeneradorScreen());
+                _abrir(const CalculadoraScreen());
               },
             ),
           ],
@@ -138,7 +145,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Icon(item['icono'], size: 44, color: item['color']),
                           const SizedBox(height: 10),
-                          Text(item['titulo'], style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Text(
+                            item['titulo'],
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ],
                       ),
                     ),
@@ -148,26 +159,22 @@ class _HomeScreenState extends State<HomeScreen> {
             )
           : Center(
               child: Text(
-                _indiceActual == 1 ? 'Explorar Herramientas' : 'Perfil de Usuario',
+                _indiceActual == 1 ? 'Plantillas de la Comunidad' : 'Ajustes del Compilador',
                 style: const TextStyle(fontSize: 18),
               ),
             ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _abrirPantalla(const NotasScreen()),
-        tooltip: 'Nueva Nota Rápida',
-        child: const Icon(Icons.add),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _abrir(const EditorScreen()),
+        icon: const Icon(Icons.add),
+        label: const Text('Nuevo Código'),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indiceActual,
-        onDestinationSelected: (int index) {
-          setState(() {
-            _indiceActual = index;
-          });
-        },
+        onDestinationSelected: (int index) => setState(() => _indiceActual = index),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home), label: 'Inicio'),
-          NavigationDestination(icon: Icon(Icons.explore), label: 'Explorar'),
-          NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
+          NavigationDestination(icon: Icon(Icons.developer_board), label: 'Estudio'),
+          NavigationDestination(icon: Icon(Icons.extension), label: 'Plantillas'),
+          NavigationDestination(icon: Icon(Icons.settings), label: 'Entorno'),
         ],
       ),
     );
