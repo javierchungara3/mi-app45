@@ -1,0 +1,15 @@
+{
+  "name": "Mi Primera App",
+  "short_name": "Mi App",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1e88e5",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
