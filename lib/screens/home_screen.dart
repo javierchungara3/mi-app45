@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'editor_screen.dart';
 import 'generador_flutter_screen.dart';
+import 'constructor_screen.dart';
+import 'proyectos_screen.dart';
+import 'github_screen.dart';
 import 'notas_screen.dart';
 import 'calculadora_screen.dart';
 
@@ -16,12 +19,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _abrir(Widget pantalla) {
     Navigator.push(context, MaterialPageRoute(builder: (context) => pantalla));
-  }
-
-  void _pronto(String nombre) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$nombre: Siguiente módulo por activar'), duration: const Duration(seconds: 1)),
-    );
   }
 
   @override
@@ -43,27 +40,68 @@ class _HomeScreenState extends State<HomeScreen> {
         'titulo': 'Constructor Visual',
         'icono': Icons.design_services,
         'color': Colors.orange,
-        'accion': () => _pronto('Constructor Visual UI'),
+        'accion': () => _abrir(const ConstructorScreen()),
       },
       {
         'titulo': 'Mis Proyectos',
         'icono': Icons.folder_special,
         'color': Colors.amber.shade800,
-        'accion': () => _pronto('Gestor de Archivos'),
+        'accion': () => _abrir(const ProyectosScreen()),
       },
       {
         'titulo': 'Subir a GitHub',
         'icono': Icons.cloud_upload,
         'color': Colors.green,
-        'accion': () => _pronto('Publicador GitHub API'),
+        'accion': () => _abrir(const GithubScreen()),
       },
       {
-        'titulo': 'Consola Pruebas',
-        'icono': Icons.terminal,
-        'color': Colors.blueGrey,
-        'accion': () => _pronto('Consola / Terminal'),
+        'titulo': 'Notas y Tareas',
+        'icono': Icons.edit_note,
+        'color': Colors.teal,
+        'accion': () => _abrir(const NotasScreen()),
       },
     ];
+
+    Widget cuerpoActual;
+    if (_indiceActual == 0) {
+      cuerpoActual = Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: GridView.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+          ),
+          itemCount: herramientas.length,
+          itemBuilder: (context, index) {
+            final item = herramientas[index];
+            return Card(
+              elevation: 3,
+              child: InkWell(
+                onTap: item['accion'],
+                borderRadius: BorderRadius.circular(12),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(item['icono'], size: 44, color: item['color']),
+                    const SizedBox(height: 10),
+                    Text(
+                      item['titulo'],
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    } else if (_indiceActual == 1) {
+      cuerpoActual = const GeneradorFlutterScreen();
+    } else {
+      cuerpoActual = const ProyectosScreen();
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -83,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.developer_mode, color: Colors.white, size: 48),
                   SizedBox(height: 8),
                   Text('Flutter Dev Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v1.2.0 - IDE Móvil', style: TextStyle(color: Colors.white70)),
+                  Text('v2.0.0 - Suite Completa', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
@@ -96,22 +134,30 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.widgets),
-              title: const Text('Generador de Código Dart'),
+              leading: const Icon(Icons.design_services),
+              title: const Text('Constructor Visual UI'),
               onTap: () {
                 Navigator.pop(context);
-                _abrir(const GeneradorFlutterScreen());
+                _abrir(const ConstructorScreen());
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.folder_special),
+              title: const Text('Mis Proyectos Guardados'),
+              onTap: () {
+                Navigator.pop(context);
+                _abrir(const ProyectosScreen());
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.cloud_upload),
+              title: const Text('Publicar en GitHub'),
+              onTap: () {
+                Navigator.pop(context);
+                _abrir(const GithubScreen());
               },
             ),
             const Divider(),
-            ListTile(
-              leading: const Icon(Icons.edit_note),
-              title: const Text('Notas de Proyecto'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const NotasScreen());
-              },
-            ),
             ListTile(
               leading: const Icon(Icons.calculate),
               title: const Text('Calculadora Auxiliar'),
@@ -123,46 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-      body: _indiceActual == 0
-          ? Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                ),
-                itemCount: herramientas.length,
-                itemBuilder: (context, index) {
-                  final item = herramientas[index];
-                  return Card(
-                    elevation: 3,
-                    child: InkWell(
-                      onTap: item['accion'],
-                      borderRadius: BorderRadius.circular(12),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(item['icono'], size: 44, color: item['color']),
-                          const SizedBox(height: 10),
-                          Text(
-                            item['titulo'],
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            )
-          : Center(
-              child: Text(
-                _indiceActual == 1 ? 'Plantillas de la Comunidad' : 'Ajustes del Compilador',
-                style: const TextStyle(fontSize: 18),
-              ),
-            ),
+      body: cuerpoActual,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _abrir(const EditorScreen()),
         icon: const Icon(Icons.add),
@@ -173,8 +180,8 @@ class _HomeScreenState extends State<HomeScreen> {
         onDestinationSelected: (int index) => setState(() => _indiceActual = index),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.developer_board), label: 'Estudio'),
-          NavigationDestination(icon: Icon(Icons.extension), label: 'Plantillas'),
-          NavigationDestination(icon: Icon(Icons.settings), label: 'Entorno'),
+          NavigationDestination(icon: Icon(Icons.extension), label: 'Widgets'),
+          NavigationDestination(icon: Icon(Icons.folder), label: 'Archivos'),
         ],
       ),
     );
