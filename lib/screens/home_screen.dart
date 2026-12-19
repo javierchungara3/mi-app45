@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'notas_screen.dart';
+import 'calculadora_screen.dart';
+import 'generador_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -10,40 +13,65 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _indiceActual = 0;
 
-  // Lista de herramientas para la cuadrícula principal
-  final List<Map<String, dynamic>> _herramientas = [
-    {'titulo': 'Herramienta 1', 'icono': Icons.build, 'color': Colors.blue},
-    {'titulo': 'Herramienta 2', 'icono': Icons.folder, 'color': Colors.orange},
-    {'titulo': 'Herramienta 3', 'icono': Icons.analytics, 'color': Colors.green},
-    {'titulo': 'Herramienta 4', 'icono': Icons.qr_code_scanner, 'color': Colors.purple},
-    {'titulo': 'Herramienta 5', 'icono': Icons.cloud_upload, 'color': Colors.teal},
-    {'titulo': 'Herramienta 6', 'icono': Icons.settings, 'color': Colors.redAccent},
-  ];
+  void _abrirPantalla(Widget pantalla) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => pantalla),
+    );
+  }
 
-  void _mostrarMensaje(String texto) {
+  void _mostrarAviso(String texto) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Abriste: $texto'), duration: const Duration(seconds: 1)),
+      SnackBar(content: Text('$texto: Listo para conectar'), duration: const Duration(seconds: 1)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> herramientas = [
+      {
+        'titulo': 'Notas y Tareas',
+        'icono': Icons.edit_note,
+        'color': Colors.blue,
+        'accion': () => _abrirPantalla(const NotasScreen()),
+      },
+      {
+        'titulo': 'Calculadora',
+        'icono': Icons.calculate,
+        'color': Colors.orange,
+        'accion': () => _abrirPantalla(const CalculadoraScreen()),
+      },
+      {
+        'titulo': 'Creador Fichas',
+        'icono': Icons.qr_code_2,
+        'color': Colors.teal,
+        'accion': () => _abrirPantalla(const GeneradorScreen()),
+      },
+      {
+        'titulo': 'Estadísticas',
+        'icono': Icons.bar_chart,
+        'color': Colors.green,
+        'accion': () => _mostrarAviso('Módulo Estadísticas'),
+      },
+      {
+        'titulo': 'Base de Datos',
+        'icono': Icons.storage,
+        'color': Colors.purple,
+        'accion': () => _mostrarAviso('Módulo Base de Datos'),
+      },
+      {
+        'titulo': 'Ajustes',
+        'icono': Icons.settings,
+        'color': Colors.redAccent,
+        'accion': () => _mostrarAviso('Módulo Ajustes'),
+      },
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Panel Principal'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () => _mostrarMensaje('Buscador'),
-          ),
-          IconButton(
-            icon: const Icon(Icons.notifications),
-            onPressed: () => _mostrarMensaje('Notificaciones'),
-          ),
-        ],
       ),
-      // MENÚ LATERAL (DRAWER) PARA ESCALAR EL PROYECTO
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
@@ -57,35 +85,37 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.apps, color: Colors.white, size: 48),
                   SizedBox(height: 8),
                   Text('Mi Proyecto Amplio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v1.0.0', style: TextStyle(color: Colors.white70)),
+                  Text('v1.1.0 - Con Herramientas', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.dashboard),
-              title: const Text('Inicio / Panel'),
-              onTap: () => Navigator.pop(context),
-            ),
-            ListTile(
-              leading: const Icon(Icons.storage),
-              title: const Text('Base de Datos'),
+              leading: const Icon(Icons.edit_note),
+              title: const Text('Notas y Tareas'),
               onTap: () {
                 Navigator.pop(context);
-                _mostrarMensaje('Base de Datos');
+                _abrirPantalla(const NotasScreen());
               },
             ),
             ListTile(
-              leading: const Icon(Icons.tune),
-              title: const Text('Configuración Avanzada'),
+              leading: const Icon(Icons.calculate),
+              title: const Text('Calculadora Rápida'),
               onTap: () {
                 Navigator.pop(context);
-                _mostrarMensaje('Configuración');
+                _abrirPantalla(const CalculadoraScreen());
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.qr_code_2),
+              title: const Text('Creador de Fichas'),
+              onTap: () {
+                Navigator.pop(context);
+                _abrirPantalla(const GeneradorScreen());
               },
             ),
           ],
         ),
       ),
-      // CUERPO PRINCIPAL SEGÚN LA PESTAÑA INFERIOR
       body: _indiceActual == 0
           ? Padding(
               padding: const EdgeInsets.all(16.0),
@@ -95,18 +125,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
                 ),
-                itemCount: _herramientas.length,
+                itemCount: herramientas.length,
                 itemBuilder: (context, index) {
-                  final item = _herramientas[index];
+                  final item = herramientas[index];
                   return Card(
                     elevation: 3,
                     child: InkWell(
-                      onTap: () => _mostrarMensaje(item['titulo']),
+                      onTap: item['accion'],
                       borderRadius: BorderRadius.circular(12),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(item['icono'], size: 42, color: item['color']),
+                          Icon(item['icono'], size: 44, color: item['color']),
                           const SizedBox(height: 10),
                           Text(item['titulo'], style: const TextStyle(fontWeight: FontWeight.bold)),
                         ],
@@ -118,16 +148,15 @@ class _HomeScreenState extends State<HomeScreen> {
             )
           : Center(
               child: Text(
-                'Sección ${_indiceActual + 1} lista para programar',
+                _indiceActual == 1 ? 'Explorar Herramientas' : 'Perfil de Usuario',
                 style: const TextStyle(fontSize: 18),
               ),
             ),
-      // BOTÓN FLOTANTE DE ACCIÓN RÁPIDA
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _mostrarMensaje('Botón de Acción Principal'),
+        onPressed: () => _abrirPantalla(const NotasScreen()),
+        tooltip: 'Nueva Nota Rápida',
         child: const Icon(Icons.add),
       ),
-      // BARRA DE NAVEGACIÓN INFERIOR
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indiceActual,
         onDestinationSelected: (int index) {
