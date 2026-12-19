@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 import 'editor_screen.dart';
 import 'generador_flutter_screen.dart';
 import 'constructor_screen.dart';
 import 'proyectos_screen.dart';
 import 'github_screen.dart';
-import 'notas_screen.dart';
-import 'calculadora_screen.dart';
+import 'recursos_screen.dart';
+import 'actions_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,6 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final esOscuro = Theme.of(context).brightness == Brightness.dark;
+
     final List<Map<String, dynamic>> herramientas = [
       {
         'titulo': 'Editor + Vista Previa',
@@ -31,22 +34,10 @@ class _HomeScreenState extends State<HomeScreen> {
         'accion': () => _abrir(const EditorScreen()),
       },
       {
-        'titulo': 'Widgets Flutter',
-        'icono': Icons.widgets,
-        'color': Colors.indigo,
-        'accion': () => _abrir(const GeneradorFlutterScreen()),
-      },
-      {
         'titulo': 'Constructor Visual',
         'icono': Icons.design_services,
         'color': Colors.orange,
         'accion': () => _abrir(const ConstructorScreen()),
-      },
-      {
-        'titulo': 'Mis Proyectos',
-        'icono': Icons.folder_special,
-        'color': Colors.amber.shade800,
-        'accion': () => _abrir(const ProyectosScreen()),
       },
       {
         'titulo': 'Subir a GitHub',
@@ -55,10 +46,22 @@ class _HomeScreenState extends State<HomeScreen> {
         'accion': () => _abrir(const GithubScreen()),
       },
       {
-        'titulo': 'Notas y Tareas',
-        'icono': Icons.edit_note,
-        'color': Colors.teal,
-        'accion': () => _abrir(const NotasScreen()),
+        'titulo': 'Monitor de APKs',
+        'icono': Icons.build_circle,
+        'color': Colors.purple,
+        'accion': () => _abrir(const ActionsScreen()),
+      },
+      {
+        'titulo': 'Íconos y Colores',
+        'icono': Icons.palette,
+        'color': Colors.pinkAccent,
+        'accion': () => _abrir(const RecursosScreen()),
+      },
+      {
+        'titulo': 'Mis Proyectos',
+        'icono': Icons.folder_special,
+        'color': Colors.amber.shade700,
+        'accion': () => _abrir(const ProyectosScreen()),
       },
     ];
 
@@ -107,6 +110,13 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Flutter Studio Móvil'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: [
+          IconButton(
+            icon: Icon(esOscuro ? Icons.light_mode : Icons.dark_mode),
+            tooltip: 'Cambiar Tema Claro/Oscuro',
+            onPressed: () => MiSuperApp.of(context)?.cambiarTema(),
+          ),
+        ],
       ),
       drawer: Drawer(
         child: ListView(
@@ -121,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.developer_mode, color: Colors.white, size: 48),
                   SizedBox(height: 8),
                   Text('Flutter Dev Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v2.0.0 - Suite Completa', style: TextStyle(color: Colors.white70)),
+                  Text('v2.1.0 - IDE Completo', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
@@ -142,11 +152,11 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.folder_special),
-              title: const Text('Mis Proyectos Guardados'),
+              leading: const Icon(Icons.palette),
+              title: const Text('Íconos y Colores Material'),
               onTap: () {
                 Navigator.pop(context);
-                _abrir(const ProyectosScreen());
+                _abrir(const RecursosScreen());
               },
             ),
             ListTile(
@@ -157,13 +167,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 _abrir(const GithubScreen());
               },
             ),
-            const Divider(),
             ListTile(
-              leading: const Icon(Icons.calculate),
-              title: const Text('Calculadora Auxiliar'),
+              leading: const Icon(Icons.build_circle),
+              title: const Text('Monitor de Compilaciones'),
               onTap: () {
                 Navigator.pop(context);
-                _abrir(const CalculadoraScreen());
+                _abrir(const ActionsScreen());
               },
             ),
           ],
