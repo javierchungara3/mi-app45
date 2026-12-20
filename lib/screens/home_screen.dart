@@ -11,6 +11,7 @@ import 'recursos_screen.dart';
 import 'actions_screen.dart';
 import 'fabrica_screen.dart';
 import 'api_tester_screen.dart';
+import 'dev_tools_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -109,6 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ListTile(leading: const Icon(Icons.code), title: const Text('IDE Pro (Simulador)'), onTap: () { Navigator.pop(context); _abrir(const IdeStudioScreen()); }),
             ListTile(leading: const Icon(Icons.science), title: const Text('Laboratorio Pro'), onTap: () { Navigator.pop(context); _abrir(const LabStudioScreen()); }),
             ListTile(leading: const Icon(Icons.auto_fix_high), title: const Text('Fábrica de Apps'), onTap: () { Navigator.pop(context); _abrir(const FabricaScreen()); }),
+            ListTile(leading: const Icon(Icons.vpn_key), title: const Text('Utilidades Dev (Base64)'), onTap: () { Navigator.pop(context); _abrir(const DevToolsScreen()); }),
             ListTile(leading: const Icon(Icons.http), title: const Text('Probador APIs / JSON'), onTap: () { Navigator.pop(context); _abrir(const ApiTesterScreen()); }),
             ListTile(leading: const Icon(Icons.palette), title: const Text('Íconos y Colores'), onTap: () { Navigator.pop(context); _abrir(const RecursosScreen()); }),
             ListTile(leading: const Icon(Icons.cloud_upload), title: const Text('Publicar en GitHub'), onTap: () { Navigator.pop(context); _abrir(const GithubScreen()); }),

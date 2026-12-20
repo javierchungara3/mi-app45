@@ -16,64 +16,70 @@ class _PubPackagesScreenState extends State<PubPackagesScreen> {
     // FLUTTER / DART
     {
       'lenguaje': 'Flutter',
-      'nombre': 'http',
+      'nombre': 'http & APIs',
       'version': '^1.2.2',
       'desc': 'Consumo de APIs REST y peticiones web en Dart.',
       'codigo': "import 'package:http/http.dart' as http;",
     },
     {
       'lenguaje': 'Flutter',
-      'nombre': 'sqflite',
+      'nombre': 'sqflite (SQLite)',
       'version': '^2.3.3',
-      'desc': 'Base de datos SQLite local para guardar registros offline.',
+      'desc': 'Base de datos local completa dentro del celular.',
       'codigo': "import 'package:sqflite/sqflite.dart';",
     },
+
+    // KOTLIN (ANDROID NATIVO)
     {
-      'lenguaje': 'Flutter',
-      'nombre': 'firebase_auth',
-      'version': '^5.3.0',
-      'desc': 'Inicio de sesión con Google, correo y teléfono.',
-      'codigo': "import 'package:firebase_auth/firebase_auth.dart';",
+      'lenguaje': 'Kotlin',
+      'nombre': 'MainActivity Jetpack Compose',
+      'version': 'Kotlin 2.0',
+      'desc': 'Interfaz moderna declarativa en Android con Kotlin.',
+      'codigo': 'class MainActivity : ComponentActivity() {\n  override fun onCreate(savedInstanceState: Bundle?) {\n    super.onCreate(savedInstanceState)\n    setContent { Text("Hola desde Kotlin") }\n  }\n}',
     },
     {
-      'lenguaje': 'Flutter',
-      'nombre': 'image_picker',
-      'version': '^1.1.2',
-      'desc': 'Acceso a la cámara y galería de imágenes de Android.',
-      'codigo': "import 'package:image_picker/image_picker.dart';",
+      'lenguaje': 'Kotlin',
+      'nombre': 'Coroutines (Asíncrono)',
+      'version': '1.9.0',
+      'desc': 'Ejecutar tareas en segundo plano sin congelar la app.',
+      'codigo': 'CoroutineScope(Dispatchers.IO).launch {\n  val datos = descargarDatos()\n  withContext(Dispatchers.Main) { actualizarUI(datos) }\n}',
     },
 
-    // HTML / CSS / JS (WEB)
+    // C++
+    {
+      'lenguaje': 'C++',
+      'nombre': 'Estructura Rápida STL',
+      'version': 'C++20',
+      'desc': 'Plantilla estándar con entrada/salida optimizada y vectores.',
+      'codigo': '#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> nums = {1, 2, 3};\n    cout << "Hola C++" << endl;\n    return 0;\n}',
+    },
+
+    // PHP (BACKEND WEB)
+    {
+      'lenguaje': 'PHP',
+      'nombre': 'API REST JSON en PHP',
+      'version': 'PHP 8.3',
+      'desc': 'Responder datos en formato JSON desde un servidor PHP.',
+      'codigo': '<?php\nheader("Content-Type: application/json");\necho json_encode(["status" => "ok", "mensaje" => "API activa"]);\n?>',
+    },
+    {
+      'lenguaje': 'PHP',
+      'nombre': 'Conexión MySQL (PDO)',
+      'version': 'PDO',
+      'desc': 'Conexión segura a base de datos MySQL desde PHP.',
+      'codigo': '<?php\n\$pdo = new PDO("mysql:host=localhost;dbname=mi_db", "root", "");\n\$stmt = \$pdo->query("SELECT * FROM usuarios");\n?>',
+    },
+
+    // HTML / WEB
     {
       'lenguaje': 'HTML/Web',
-      'nombre': 'Estructura HTML5 + PWA',
+      'nombre': 'Plantilla HTML5 Móvil',
       'version': 'HTML5',
-      'desc': 'Plantilla base responsiva lista para móviles.',
-      'codigo': '<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Mi Web App</title>\n</head>\n<body>\n  <h1>Hola Mundo</h1>\n</body>\n</html>',
-    },
-    {
-      'lenguaje': 'HTML/Web',
-      'nombre': 'Tailwind CSS (CDN)',
-      'version': 'v3.4',
-      'desc': 'Framework CSS moderno sin instalar nada (pegar en <head>).',
-      'codigo': '<script src="https://tailwindcss.com"></script>',
-    },
-    {
-      'lenguaje': 'HTML/Web',
-      'nombre': 'Bootstrap 5 (CDN)',
-      'version': 'v5.3',
-      'desc': 'Botones, tarjetas y cuadrículas responsivas listas.',
-      'codigo': '<link href="https://jsdelivr.net" rel="stylesheet">',
-    },
-    {
-      'lenguaje': 'HTML/Web',
-      'nombre': 'Fetch API (JavaScript)',
-      'version': 'ES6+',
-      'desc': 'Conectar una página web con cualquier API JSON.',
-      'codigo': "fetch('https://ejemplo.com')\n  .then(res => res.json())\n  .then(data => console.log(data));",
+      'desc': 'Estructura base responsiva lista para PWA.',
+      'codigo': '<!DOCTYPE html>\n<html lang="es">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Mi App Web</title>\n</head>\n<body>\n  <h1>Hola Web</h1>\n</body>\n</html>',
     },
 
-    // JAVA / ANDROID NATIVO
+    // JAVA
     {
       'lenguaje': 'Java',
       'nombre': 'Clase Principal Java',
@@ -81,35 +87,23 @@ class _PubPackagesScreenState extends State<PubPackagesScreen> {
       'desc': 'Estructura básica de arranque para programas en Java.',
       'codigo': 'public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hola desde Java");\n  }\n}',
     },
+
+    // PYTHON
     {
-      'lenguaje': 'Java',
-      'nombre': 'Retrofit (Android HTTP)',
-      'version': '2.11.0',
-      'desc': 'Librería estándar en Java/Android para conectar APIs REST.',
-      'codigo': "implementation 'com.squareup.retrofit2:retrofit:2.11.0'\nimplementation 'com.squareup.retrofit2:converter-gson:2.11.0'",
-    },
-    {
-      'lenguaje': 'Java',
-      'nombre': 'OkHttp Client',
-      'version': '4.12.0',
-      'desc': 'Cliente de red rápido para peticiones HTTP en Java.',
-      'codigo': 'OkHttpClient client = new OkHttpClient();\nRequest request = new Request.Builder().url("https://ejemplo.com").build();',
+      'lenguaje': 'Python',
+      'nombre': 'Servidor Flask API',
+      'version': '3.0',
+      'desc': 'Crea una API web ligera en Python.',
+      'codigo': 'from flask import Flask\napp = Flask(__name__)\n@app.route("/")\ndef home(): return {"ok": True}\napp.run()',
     },
 
-    // PYTHON (BACKEND / SCRIPTS)
+    // SQL
     {
-      'lenguaje': 'Python',
-      'nombre': 'Flask (Servidor Web)',
-      'version': '3.0',
-      'desc': 'Crea una API o servidor web en pocas líneas de Python.',
-      'codigo': 'from flask import Flask\napp = Flask(__name__)\n\n@app.route("/")\ndef inicio():\n    return {"estado": "activo"}\n\napp.run(port=5000)',
-    },
-    {
-      'lenguaje': 'Python',
-      'nombre': 'Requests (HTTP)',
-      'version': '2.32',
-      'desc': 'Librería más usada en Python para consumir APIs.',
-      'codigo': 'import requests\nres = requests.get("https://github.com")\nprint(res.json())',
+      'lenguaje': 'SQL',
+      'nombre': 'Tabla y Consulta Básica',
+      'version': 'SQLite/MySQL',
+      'desc': 'Crear tabla de usuarios y consultar registros.',
+      'codigo': 'CREATE TABLE usuarios (id INTEGER PRIMARY KEY, nombre TEXT);\nINSERT INTO usuarios (nombre) VALUES ("Javier");\nSELECT * FROM usuarios;',
     },
   ];
 
@@ -122,7 +116,7 @@ class _PubPackagesScreenState extends State<PubPackagesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final categorias = ['Todos', 'Flutter', 'HTML/Web', 'Java', 'Python'];
+    final categorias = ['Todos', 'Flutter', 'Kotlin', 'C++', 'PHP', 'HTML/Web', 'Java', 'Python', 'SQL'];
     final filtrados = _librerias.where((item) {
       final coincideLang = _lenguajeSeleccionado == 'Todos' || item['lenguaje'] == _lenguajeSeleccionado;
       final coincideTexto = item['nombre']!.toLowerCase().contains(_filtro.toLowerCase()) ||
@@ -139,7 +133,7 @@ class _PubPackagesScreenState extends State<PubPackagesScreen> {
             TextField(
               onChanged: (v) => setState(() => _filtro = v),
               decoration: const InputDecoration(
-                labelText: 'Buscar librería o lenguaje (ej. HTML, Java, SQLite...)',
+                labelText: 'Buscar (C++, PHP, Kotlin, SQL, HTML...)',
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
                 isDense: true,
@@ -178,14 +172,9 @@ class _PubPackagesScreenState extends State<PubPackagesScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Expanded(
-                                child: Text(
-                                  lib['nombre']!,
-                                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                                ),
+                                child: Text(lib['nombre']!, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                               ),
-                              Chip(
-                                label: Text('${lib['lenguaje']} • ${lib['version']}', style: const TextStyle(fontSize: 11)),
-                              ),
+                              Chip(label: Text('${lib['lenguaje']} • ${lib['version']}', style: const TextStyle(fontSize: 11))),
                             ],
                           ),
                           const SizedBox(height: 4),
@@ -194,10 +183,7 @@ class _PubPackagesScreenState extends State<PubPackagesScreen> {
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: Colors.grey.shade900,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
+                            decoration: BoxDecoration(color: Colors.grey.shade900, borderRadius: BorderRadius.circular(6)),
                             child: Text(
                               lib['codigo']!,
                               style: const TextStyle(color: Colors.lightGreenAccent, fontFamily: 'monospace', fontSize: 11),
@@ -209,7 +195,7 @@ class _PubPackagesScreenState extends State<PubPackagesScreen> {
                             child: ElevatedButton.icon(
                               onPressed: () => _copiar(lib['codigo']!),
                               icon: const Icon(Icons.copy, size: 16),
-                              label: const Text('Copiar Código / Librería'),
+                              label: const Text('Copiar Código'),
                             ),
                           ),
                         ],
