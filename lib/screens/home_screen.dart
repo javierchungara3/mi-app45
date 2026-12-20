@@ -15,6 +15,7 @@ import 'dev_tools_screen.dart';
 import 'regex_formatter_screen.dart';
 import 'docs_cheatsheet_screen.dart';
 import 'db_modeler_screen.dart';
+import 'theme_responsive_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -113,6 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ListTile(leading: const Icon(Icons.code), title: const Text('IDE Pro (Simulador)'), onTap: () { Navigator.pop(context); _abrir(const IdeStudioScreen()); }),
             ListTile(leading: const Icon(Icons.science), title: const Text('Laboratorio Pro'), onTap: () { Navigator.pop(context); _abrir(const LabStudioScreen()); }),
             ListTile(leading: const Icon(Icons.auto_fix_high), title: const Text('Fábrica de Apps'), onTap: () { Navigator.pop(context); _abrir(const FabricaScreen()); }),
+            ListTile(leading: const Icon(Icons.color_lens), title: const Text('Temas M3 ListTile(leading: const Icon(Icons.storage) Responsivo'), onTap: () { Navigator.pop(context); _abrir(const ThemeResponsiveScreen()); }),
             ListTile(leading: const Icon(Icons.storage), title: const Text('Modelador Datos ListTile(leading: const Icon(Icons.rule) SQL'), onTap: () { Navigator.pop(context); _abrir(const DbModelerScreen()); }),
             ListTile(leading: const Icon(Icons.rule), title: const Text('Regex ListTile(leading: const Icon(Icons.vpn_key) Formateador'), onTap: () { Navigator.pop(context); _abrir(const RegexFormatterScreen()); }),
             ListTile(leading: const Icon(Icons.menu_book), title: const Text('Guía Comandos Git/Termux'), onTap: () { Navigator.pop(context); _abrir(const DocsCheatsheetScreen()); }),
