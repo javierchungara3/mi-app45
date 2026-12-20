@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
 import 'editor_screen.dart';
+import 'ide_studio_screen.dart';
 import 'generador_flutter_screen.dart';
 import 'constructor_screen.dart';
 import 'proyectos_screen.dart';
@@ -30,10 +31,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final List<Map<String, dynamic>> herramientas = [
       {
-        'titulo': 'Editor + Vista Previa',
+        'titulo': 'IDE Pro (Simulador)',
         'icono': Icons.code,
         'color': Colors.blue,
-        'accion': () => _abrir(const EditorScreen()),
+        'accion': () => _abrir(const IdeStudioScreen()),
       },
       {
         'titulo': 'Constructor Visual',
@@ -150,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
               title: const Text('Editor de Código en Vivo'),
               onTap: () {
                 Navigator.pop(context);
-                _abrir(const EditorScreen());
+                _abrir(const IdeStudioScreen());
               },
             ),
             ListTile(
@@ -198,7 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: cuerpoActual,
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _abrir(const EditorScreen()),
+        onPressed: () => _abrir(const IdeStudioScreen()),
         icon: const Icon(Icons.add),
         label: const Text('Nuevo Código'),
       ),
