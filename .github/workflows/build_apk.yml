@@ -18,8 +18,10 @@ jobs:
         with:
           flutter-version: '3.27.0'
           channel: 'stable'
-      - run: flutter create . --platforms=android && sed -i "s/mi_super_app/Flutter Studio/g" android/app/src/main/AndroidManifest.xml
+      - run: flutter create . --platforms=android
       - run: |
+          sed -i 's/mi_super_app/Flutter Studio/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/g' android/app/src/main/AndroidManifest.xml
           sed -i 's/8.1.0/8.3.2/g' android/settings.gradle || true
           sed -i 's/8.1.0/8.3.2/g' android/build.gradle || true
           sed -i 's/gradle-8.3-all.zip/gradle-8.5-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties || true
