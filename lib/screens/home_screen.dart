@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
-import 'editor_screen.dart';
 import 'ide_studio_screen.dart';
+import 'lab_studio_screen.dart';
 import 'generador_flutter_screen.dart';
 import 'constructor_screen.dart';
 import 'proyectos_screen.dart';
@@ -30,42 +30,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final esOscuro = Theme.of(context).brightness == Brightness.dark;
 
     final List<Map<String, dynamic>> herramientas = [
-      {
-        'titulo': 'IDE Pro (Simulador)',
-        'icono': Icons.code,
-        'color': Colors.blue,
-        'accion': () => _abrir(const IdeStudioScreen()),
-      },
-      {
-        'titulo': 'Constructor Visual',
-        'icono': Icons.design_services,
-        'color': Colors.orange,
-        'accion': () => _abrir(const ConstructorScreen()),
-      },
-      {
-        'titulo': 'Fábrica de Apps',
-        'icono': Icons.auto_fix_high,
-        'color': Colors.deepPurple,
-        'accion': () => _abrir(const FabricaScreen()),
-      },
-      {
-        'titulo': 'Subir a GitHub',
-        'icono': Icons.cloud_upload,
-        'color': Colors.green,
-        'accion': () => _abrir(const GithubScreen()),
-      },
-      {
-        'titulo': 'Monitor de APKs',
-        'icono': Icons.build_circle,
-        'color': Colors.purple,
-        'accion': () => _abrir(const ActionsScreen()),
-      },
-      {
-        'titulo': 'Probador APIs / JSON',
-        'icono': Icons.http,
-        'color': Colors.teal,
-        'accion': () => _abrir(const ApiTesterScreen()),
-      },
+      {'titulo': 'IDE Pro (Simulador)', 'icono': Icons.code, 'color': Colors.blue, 'accion': () => _abrir(const IdeStudioScreen())},
+      {'titulo': 'Laboratorio Pro', 'icono': Icons.science, 'color': Colors.cyan, 'accion': () => _abrir(const LabStudioScreen())},
+      {'titulo': 'Constructor Visual', 'icono': Icons.design_services, 'color': Colors.orange, 'accion': () => _abrir(const ConstructorScreen())},
+      {'titulo': 'Fábrica de Apps', 'icono': Icons.auto_fix_high, 'color': Colors.deepPurple, 'accion': () => _abrir(const FabricaScreen())},
+      {'titulo': 'Subir a GitHub', 'icono': Icons.cloud_upload, 'color': Colors.green, 'accion': () => _abrir(const GithubScreen())},
+      {'titulo': 'Monitor de APKs', 'icono': Icons.build_circle, 'color': Colors.purple, 'accion': () => _abrir(const ActionsScreen())},
     ];
 
     Widget cuerpoActual;
@@ -91,11 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Icon(item['icono'], size: 44, color: item['color']),
                     const SizedBox(height: 10),
-                    Text(
-                      item['titulo'],
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
+                    Text(item['titulo'], textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold)),
                   ],
                 ),
               ),
@@ -114,9 +80,9 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Flutter Studio'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
+          IconButton(icon: const Icon(Icons.science), onPressed: () => _abrir(const LabStudioScreen())),
           IconButton(
             icon: Icon(esOscuro ? Icons.light_mode : Icons.dark_mode),
-            tooltip: 'Cambiar Tema Claro/Oscuro',
             onPressed: () => MiSuperApp.of(context)?.cambiarTema(),
           ),
         ],
@@ -134,74 +100,25 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.developer_mode, color: Colors.white, size: 48),
                   SizedBox(height: 8),
                   Text('Flutter Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v3.5.0 - Suite Completa', style: TextStyle(color: Colors.white70)),
+                  Text('v4.0.0 - Suite Completa', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
-            ListTile(
-              leading: const Icon(Icons.auto_fix_high),
-              title: const Text('Fábrica de Apps (1-Clic)'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const FabricaScreen());
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.code),
-              title: const Text('Editor de Código en Vivo'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const IdeStudioScreen());
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.design_services),
-              title: const Text('Constructor Visual UI'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const ConstructorScreen());
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.http),
-              title: const Text('Probador de APIs / JSON'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const ApiTesterScreen());
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.palette),
-              title: const Text('Íconos y Colores Material'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const RecursosScreen());
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.cloud_upload),
-              title: const Text('Publicar en GitHub'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const GithubScreen());
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.build_circle),
-              title: const Text('Monitor de Compilaciones'),
-              onTap: () {
-                Navigator.pop(context);
-                _abrir(const ActionsScreen());
-              },
-            ),
+            ListTile(leading: const Icon(Icons.code), title: const Text('IDE Pro (Simulador)'), onTap: () { Navigator.pop(context); _abrir(const IdeStudioScreen()); }),
+            ListTile(leading: const Icon(Icons.science), title: const Text('Laboratorio Pro'), onTap: () { Navigator.pop(context); _abrir(const LabStudioScreen()); }),
+            ListTile(leading: const Icon(Icons.auto_fix_high), title: const Text('Fábrica de Apps'), onTap: () { Navigator.pop(context); _abrir(const FabricaScreen()); }),
+            ListTile(leading: const Icon(Icons.http), title: const Text('Probador APIs / JSON'), onTap: () { Navigator.pop(context); _abrir(const ApiTesterScreen()); }),
+            ListTile(leading: const Icon(Icons.palette), title: const Text('Íconos y Colores'), onTap: () { Navigator.pop(context); _abrir(const RecursosScreen()); }),
+            ListTile(leading: const Icon(Icons.cloud_upload), title: const Text('Publicar en GitHub'), onTap: () { Navigator.pop(context); _abrir(const GithubScreen()); }),
+            ListTile(leading: const Icon(Icons.build_circle), title: const Text('Monitor de APKs'), onTap: () { Navigator.pop(context); _abrir(const ActionsScreen()); }),
           ],
         ),
       ),
       body: cuerpoActual,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _abrir(const IdeStudioScreen()),
-        icon: const Icon(Icons.add),
-        label: const Text('Nuevo Código'),
+        icon: const Icon(Icons.bolt),
+        label: const Text('Abrir IDE'),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _indiceActual,
