@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../main.dart';
 import 'ide_studio_screen.dart';
 import 'lab_studio_screen.dart';
+import 'ai_coder_screen.dart';
 import 'generador_flutter_screen.dart';
 import 'constructor_screen.dart';
 import 'proyectos_screen.dart';
@@ -100,10 +101,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.developer_mode, color: Colors.white, size: 48),
                   SizedBox(height: 8),
                   Text('Flutter Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v4.0.0 - Suite Completa', style: TextStyle(color: Colors.white70)),
+                  Text('v5.0.0 - Con IA Integrada', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
+            ListTile(leading: const Icon(Icons.auto_awesome, color: Colors.cyanAccent), title: const Text('Asistente IA Flutter'), onTap: () { Navigator.pop(context); _abrir(const AiCoderScreen()); }),
             ListTile(leading: const Icon(Icons.code), title: const Text('IDE Pro (Simulador)'), onTap: () { Navigator.pop(context); _abrir(const IdeStudioScreen()); }),
             ListTile(leading: const Icon(Icons.science), title: const Text('Laboratorio Pro'), onTap: () { Navigator.pop(context); _abrir(const LabStudioScreen()); }),
             ListTile(leading: const Icon(Icons.auto_fix_high), title: const Text('Fábrica de Apps'), onTap: () { Navigator.pop(context); _abrir(const FabricaScreen()); }),
