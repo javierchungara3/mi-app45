@@ -18,6 +18,7 @@ import 'db_modeler_screen.dart';
 import 'theme_responsive_screen.dart';
 import 'code_auditor_screen.dart';
 import 'auth_nav_builder_screen.dart';
+import 'release_manager_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -125,6 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ListTile(leading: const Icon(Icons.vpn_key), title: const Text('Utilidades Dev (Base64)'), onTap: () { Navigator.pop(context); _abrir(const DevToolsScreen()); }),
             ListTile(leading: const Icon(Icons.http), title: const Text('Probador APIs / JSON'), onTap: () { Navigator.pop(context); _abrir(const ApiTesterScreen()); }),
             ListTile(leading: const Icon(Icons.palette), title: const Text('Íconos y Colores'), onTap: () { Navigator.pop(context); _abrir(const RecursosScreen()); }),
+            ListTile(leading: const Icon(Icons.outbox, color: Colors.amber), title: const Text('Exportar ListTile(leading: const Icon(Icons.cloud_upload) Publicar App'), onTap: () { Navigator.pop(context); _abrir(const ReleaseManagerScreen()); }),
             ListTile(leading: const Icon(Icons.cloud_upload), title: const Text('Publicar en GitHub'), onTap: () { Navigator.pop(context); _abrir(const GithubScreen()); }),
             ListTile(leading: const Icon(Icons.build_circle), title: const Text('Monitor de APKs'), onTap: () { Navigator.pop(context); _abrir(const ActionsScreen()); }),
           ],
