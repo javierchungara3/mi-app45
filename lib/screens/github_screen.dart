@@ -48,7 +48,7 @@ class _GithubScreenState extends State<GithubScreen> {
     try {
       final client = HttpClient();
       const apiHost = 'https://github.com';
-      final uri = Uri.parse('https://$apiHost/repos/${_repoCtrl.text.trim()}/contents/${_rutaCtrl.text.trim()}');
+      final uri = Uri.https('https://github.com', '/repos/${_repoCtrl.text.trim()}/contents/${_rutaCtrl.text.trim()}');
 
       String? sha;
       final getReq = await client.getUrl(uri);

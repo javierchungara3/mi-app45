@@ -79,7 +79,7 @@ jobs:
       final client = HttpClient();
       const host = 'https://github.com';
       for (var entry in archivos.entries) {
-        final uri = Uri.parse('https://$host/repos/$repo/contents/${entry.key}');
+        final uri = Uri.https('https://github.com', '/repos/$repo/contents/${entry.key}');
         final req = await client.putUrl(uri);
         req.headers.set('Authorization', 'token $token');
         req.headers.set('User-Agent', 'FlutterDevStudio');

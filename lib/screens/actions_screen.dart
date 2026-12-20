@@ -32,7 +32,7 @@ class _ActionsScreenState extends State<ActionsScreen> {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('gh_token') ?? '';
       const host = 'https://github.com';
-      final uri = Uri.parse('https://$host/repos/${_repoCtrl.text.trim()}/actions/runs?per_page=8');
+      final uri = Uri.https('https://github.com', '/repos/${_repoCtrl.text.trim()}/actions/runs', {'per_page': '8'});
 
       final client = HttpClient();
       final req = await client.getUrl(uri);
