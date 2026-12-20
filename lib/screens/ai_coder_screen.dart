@@ -48,11 +48,7 @@ class _AiCoderScreenState extends State<AiCoderScreen> {
 
     try {
       final client = HttpClient();
-      final uri = Uri.https(
-        'https://googleapis.com',
-        '/v1beta/models/gemini-2.0-flash:generateContent',
-        {'key': key},
-      );
+      final uri = Uri.https("generativelanguage.googleapis.com", "/v1beta/models/gemini-2.0-flash:generateContent", {"key": key});
 
       final req = await client.postUrl(uri);
       req.headers.set('Content-Type', 'application/json');
