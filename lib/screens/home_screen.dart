@@ -8,6 +8,7 @@ import 'github_screen.dart';
 import 'recursos_screen.dart';
 import 'actions_screen.dart';
 import 'fabrica_screen.dart';
+import 'api_tester_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -59,10 +60,10 @@ class _HomeScreenState extends State<HomeScreen> {
         'accion': () => _abrir(const ActionsScreen()),
       },
       {
-        'titulo': 'Íconos y Colores',
-        'icono': Icons.palette,
-        'color': Colors.pinkAccent,
-        'accion': () => _abrir(const RecursosScreen()),
+        'titulo': 'Probador APIs / JSON',
+        'icono': Icons.http,
+        'color': Colors.teal,
+        'accion': () => _abrir(const ApiTesterScreen()),
       },
     ];
 
@@ -132,7 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.developer_mode, color: Colors.white, size: 48),
                   SizedBox(height: 8),
                   Text('Flutter Studio', style: TextStyle(color: Colors.white, fontSize: 20)),
-                  Text('v3.0.0 - Edición Completa', style: TextStyle(color: Colors.white70)),
+                  Text('v3.5.0 - Suite Completa', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
@@ -158,6 +159,14 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () {
                 Navigator.pop(context);
                 _abrir(const ConstructorScreen());
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.http),
+              title: const Text('Probador de APIs / JSON'),
+              onTap: () {
+                Navigator.pop(context);
+                _abrir(const ApiTesterScreen());
               },
             ),
             ListTile(
